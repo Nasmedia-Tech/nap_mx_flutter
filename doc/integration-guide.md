@@ -321,6 +321,8 @@ SPM과 CocoaPods로 같은 네트워크 SDK를 중복 연결하지 마세요.
 
 iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공됩니다. CocoaPods에서는 플러그인이 마지막 CocoaPods 버전인 Mediation 2.6.1과 Core 1.5.1을 고정하므로, 최신 iOS SDK를 쓰려면 5.1의 SPM으로 전환하세요.
 
+> **CocoaPods 지원은 플러그인 0.2.0에서 제거할 예정입니다.** 그 전에 5.1의 SPM으로 전환하고, `Podfile`에 넣어 둔 nap mx 어댑터 Pod도 같은 네트워크의 SPM 패키지로 바꿔 주세요.
+
 프로젝트가 CocoaPods 기반이면 사용하는 어댑터만 `Podfile`에 추가합니다.
 
 ```ruby

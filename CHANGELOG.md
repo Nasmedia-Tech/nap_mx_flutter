@@ -19,6 +19,10 @@
   Mediation 2.7.0, so CocoaPods hosts stay on Mediation 2.6.1 and Core 1.5.1,
   the last CocoaPods versions. Use Swift Package Manager to get the changes
   below.
+- Deprecation: CocoaPods support will be removed in 0.2.0. Hosts that build
+  with CocoaPods should move to Swift Package Manager
+  (`flutter config --enable-swift-package-manager`) and replace the nap mx
+  adapter pods with the matching Swift packages.
 - iOS (SPM): a click log is now sent for every click, not only the first click
   on an ad. Click counts can go up.
 - iOS (SPM): a house interstitial click is no longer reported as a click of

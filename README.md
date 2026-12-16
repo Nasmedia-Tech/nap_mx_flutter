@@ -103,7 +103,7 @@ Google 광고 ID는 Core의 API 21 호환 `18.0.0`을 사용합니다. 앱의 `m
 
 플러그인과 네이티브 SDK의 R8(코드 축소·난독화) 규칙은 빌드할 때 자동으로 적용됩니다. 선택 네트워크에 별도 규칙이 필요하면 해당 네트워크 가이드를 따르세요.
 
-iOS는 Flutter Swift Package Manager 또는 CocoaPods를 사용할 수 있습니다. 플러그인은 SPM에서 Mediation 2.7.0과 Core 1.6.1을 고정합니다. iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공되므로 CocoaPods에서는 마지막 버전인 Mediation 2.6.1과 Core 1.5.1을 고정합니다. 최신 iOS SDK를 쓰려면 SPM을 사용하세요. 선택 네트워크는 Xcode의 Package Dependencies에 [공식 SPM 패키지](https://napmx.github.io/#/ios/native/getting-started)를 추가하거나 `Podfile`에 필요한 Pod만 추가합니다.
+iOS는 Flutter Swift Package Manager 또는 CocoaPods를 사용할 수 있습니다. 플러그인은 SPM에서 Mediation 2.7.0과 Core 1.6.1을 고정합니다. iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공되므로 CocoaPods에서는 마지막 버전인 Mediation 2.6.1과 Core 1.5.1을 고정합니다. 최신 iOS SDK를 쓰려면 SPM을 사용하세요. **CocoaPods 지원은 0.2.0에서 제거할 예정입니다.** CocoaPods로 빌드하는 앱은 그 전에 SPM으로 전환해 주세요. 선택 네트워크는 Xcode의 Package Dependencies에 [공식 SPM 패키지](https://napmx.github.io/#/ios/native/getting-started)를 추가하거나 `Podfile`에 필요한 Pod만 추가합니다.
 
 ```ruby
 pod 'AdMixerMediationGAM'      # 선택
