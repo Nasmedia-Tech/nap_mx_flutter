@@ -1,3 +1,36 @@
+## Unreleased
+
+- Update Android Core to 2.7.0 and the Android adapter examples to BOM
+  2026.12.01. Android Core 2.6.0 was never published, so this is the next
+  version after 2.5.1.
+- Android: a click log is now sent for every click, not only the first click
+  on an ad. Click counts can go up.
+- Android: a banner or native impression is confirmed once, by 50% visibility
+  or the ad network's impression signal, whichever comes first. The shown
+  event and the next refresh follow that moment. Impression and request counts
+  can go up.
+- Android: while a banner or native ad refreshes, events from the ad still on
+  screen are no longer reported as events of the ad being loaded.
+- Android: a Google Ad Manager custom native tap now reports one click instead
+  of two. To get this fix, update your app's adapters to BOM 2026.12.01
+  (`admixer-admanager` 2.2.2, `admixer-naveradmanager` 2.2.2).
+- Update iOS Mediation to 2.7.0 and iOS Core to 1.6.1 for Swift Package
+  Manager. The iOS SDK is published only through Swift Package Manager from
+  Mediation 2.7.0, so CocoaPods hosts stay on Mediation 2.6.1 and Core 1.5.1,
+  the last CocoaPods versions. Use Swift Package Manager to get the changes
+  below.
+- iOS (SPM): a click log is now sent for every click, not only the first click
+  on an ad. Click counts can go up.
+- iOS (SPM): a house interstitial click is no longer reported as a click of
+  the network that failed before it.
+- iOS (SPM): calling `load()` while a load is in progress no longer resets
+  that load, and a stopped view no longer requests an ad from a leftover
+  schedule.
+- iOS (SPM): adapter fixes need the matching adapter packages: NAM 1.3.6
+  (banner impression by 50% visibility or the SDK signal, interstitial show
+  failure reported), Teads 1.1.3 (inline video `shown` at the SDK impression),
+  AdFit 2.0.2 (a tap outside an interstitial is not a click).
+
 ## 0.1.11
 
 - Update Android Core to 2.5.1 and the Android adapter examples to BOM

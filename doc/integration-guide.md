@@ -9,10 +9,10 @@
 | 항목 | 버전 |
 |---|---|
 | Flutter CI | 3.44.9 |
-| Android Core | `admixer-ssp:2.5.1` |
-| Android BOM | `admixer-bom:2026.11.02` |
-| iOS Mediation | `AdMixerMediation` 2.6.1 |
-| iOS Core | `AdMixer` 1.5.1 |
+| Android Core | `admixer-ssp:2.7.0` |
+| Android BOM | `admixer-bom:2026.12.01` |
+| iOS Mediation | `AdMixerMediation` 2.7.0 (SPM), 2.6.1 (CocoaPods) |
+| iOS Core | `AdMixer` 1.6.1 (SPM), 1.5.1 (CocoaPods) |
 
 ## 1. 시작 전 준비
 
@@ -100,7 +100,7 @@ const rewardedId = String.fromEnvironment('NAP_MX_REWARDED_ID');
 ```kotlin
 dependencies {
     // nap mx 모듈 버전을 공식 검증 조합으로 정렬합니다.
-    implementation(platform("io.github.nasmedia-tech:admixer-bom:2026.11.02"))
+    implementation(platform("io.github.nasmedia-tech:admixer-bom:2026.12.01"))
 
     // 사용하는 네트워크만 남깁니다.
     implementation("io.github.nasmedia-tech:admixer-admanager")       // Google Ad Manager
@@ -242,7 +242,7 @@ AGP 9 조합은 Flutter 앱이 아닌 별도 Android 프로젝트에서 플러�
 ```kotlin
 // android/app/build.gradle.kts
 dependencies {
-    implementation(platform("io.github.nasmedia-tech:admixer-bom:2026.11.02"))
+    implementation(platform("io.github.nasmedia-tech:admixer-bom:2026.12.01"))
     implementation("io.github.nasmedia-tech:admixer-admanager")
 
     // Google SDK 입찰 광고 소스 — play-services-ads 25.2.0 호환 버전
@@ -293,7 +293,7 @@ Android 네이티브 가이드와 마찬가지로 입찰 어댑터를 위한 별
 
 ## 5. iOS 설정
 
-플러그인의 Swift Package는 필수 Mediation 2.6.1과 Core 1.5.1을 함께 가져옵니다. 선택 네트워크 SDK는 매체 앱에서 추가합니다.
+플러그인의 Swift Package는 필수 Mediation 2.7.0과 Core 1.6.1을 함께 가져옵니다. 선택 네트워크 SDK는 매체 앱에서 추가합니다.
 
 ### 5.1 Swift Package Manager
 
@@ -318,6 +318,8 @@ flutter config --enable-swift-package-manager
 SPM과 CocoaPods로 같은 네트워크 SDK를 중복 연결하지 마세요.
 
 ### 5.2 CocoaPods를 사용하는 호스트 앱
+
+iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공됩니다. CocoaPods에서는 플러그인이 마지막 CocoaPods 버전인 Mediation 2.6.1과 Core 1.5.1을 고정하므로, 최신 iOS SDK를 쓰려면 5.1의 SPM으로 전환하세요.
 
 프로젝트가 CocoaPods 기반이면 사용하는 어댑터만 `Podfile`에 추가합니다.
 

@@ -23,9 +23,9 @@ Android와 iOS의 [nap mx SDK](https://napmx.github.io/)를 같은 타입 기반
 |---|---|
 | Flutter / Dart | Flutter 3.24+, Dart 3.5+ (CI: Flutter 3.44.9) |
 | Android | API 21+, compile SDK 36, Java 17; AGP 8.10.1+ / Kotlin 2.1.0+ (권장 2.2.10) |
-| nap mx Android | `admixer-ssp:2.5.1` (공식 BOM `2026.11.02`) |
+| nap mx Android | `admixer-ssp:2.7.0` (공식 BOM `2026.12.01`) |
 | iOS | iOS 13+, Xcode 16+, Swift 5.9 |
-| nap mx iOS | `AdMixerMediation` 2.6.1 + `AdMixer` 1.5.1 |
+| nap mx iOS | SPM: `AdMixerMediation` 2.7.0 + `AdMixer` 1.6.1<br>CocoaPods: `AdMixerMediation` 2.6.1 + `AdMixer` 1.5.1 |
 
 선택 어댑터에 따라 최소 OS가 올라갑니다. Android Google/Naver는 API 23, AppLovin/GMA NextGen은 API 24가 필요하고, iOS AdFit/Teads는 iOS 14가 필요합니다. iOS Teads는 Xcode 26 이상이 필요합니다.
 
@@ -84,7 +84,7 @@ Android 앱의 `android/app/build.gradle.kts` 예시:
 
 ```kotlin
 dependencies {
-    implementation(platform("io.github.nasmedia-tech:admixer-bom:2026.11.02"))
+    implementation(platform("io.github.nasmedia-tech:admixer-bom:2026.12.01"))
     implementation("io.github.nasmedia-tech:admixer-admanager") // 선택
     // implementation("io.github.nasmedia-tech:admixer-pangle") // 선택
 }
@@ -103,7 +103,7 @@ Google 광고 ID는 Core의 API 21 호환 `18.0.0`을 사용합니다. 앱의 `m
 
 플러그인과 네이티브 SDK의 R8(코드 축소·난독화) 규칙은 빌드할 때 자동으로 적용됩니다. 선택 네트워크에 별도 규칙이 필요하면 해당 네트워크 가이드를 따르세요.
 
-iOS는 Flutter Swift Package Manager 또는 CocoaPods를 사용할 수 있습니다. 플러그인은 Mediation 2.6.1과 Core 1.5.1을 고정합니다. 선택 네트워크는 Xcode의 Package Dependencies에 [공식 SPM 패키지](https://napmx.github.io/#/ios/native/getting-started)를 추가하거나 `Podfile`에 필요한 Pod만 추가합니다.
+iOS는 Flutter Swift Package Manager 또는 CocoaPods를 사용할 수 있습니다. 플러그인은 SPM에서 Mediation 2.7.0과 Core 1.6.1을 고정합니다. iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공되므로 CocoaPods에서는 마지막 버전인 Mediation 2.6.1과 Core 1.5.1을 고정합니다. 최신 iOS SDK를 쓰려면 SPM을 사용하세요. 선택 네트워크는 Xcode의 Package Dependencies에 [공식 SPM 패키지](https://napmx.github.io/#/ios/native/getting-started)를 추가하거나 `Podfile`에 필요한 Pod만 추가합니다.
 
 ```ruby
 pod 'AdMixerMediationGAM'      # 선택
