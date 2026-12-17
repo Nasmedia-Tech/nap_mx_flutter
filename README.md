@@ -23,11 +23,11 @@ Android와 iOS의 [nap mx SDK](https://napmx.github.io/)를 같은 타입 기반
 |---|---|
 | Flutter / Dart | Flutter 3.24+, Dart 3.5+ (CI: Flutter 3.44.9) |
 | Android | API 21+, compile SDK 36, Java 17; AGP 8.10.1+ / Kotlin 2.1.0+ (권장 2.2.10) |
-| nap mx Android | `admixer-ssp:2.5.1` (공식 BOM `2026.11.02`) |
+| nap mx Android | `admixer-ssp:2.7.0` (공식 BOM `2026.12.01`) |
 | iOS | iOS 13+, Xcode 16+, Swift 5.9 |
-| nap mx iOS | `AdMixerMediation` 2.6.1 + `AdMixer` 1.5.1 |
+| nap mx iOS | SPM: `AdMixerMediation` 2.7.0 + `AdMixer` 1.6.1<br>CocoaPods: `AdMixerMediation` 2.6.1 + `AdMixer` 1.5.1 |
 
-선택 어댑터에 따라 최소 OS가 올라갑니다. Android Google/Naver는 API 23, AppLovin/GMA NextGen은 API 24가 필요하고, iOS AdFit/Teads는 iOS 14가 필요합니다. iOS Teads는 Xcode 26 이상이 필요합니다.
+선택 어댑터에 따라 최소 OS가 올라갑니다. Android Google/Naver는 API 23, AppLovin/GMA NextGen은 API 24가 필요하고, iOS AdFit/Teads는 iOS 14가 필요합니다(SPM의 AdFit은 iOS 15). iOS Teads는 Xcode 26 이상이 필요합니다.
 
 Android 플러그인은 호스트의 AGP·Kotlin 버전을 사용합니다. AGP 8 호스트는 `android/settings.gradle(.kts)`에서 `org.jetbrains.kotlin.android`를 버전과 함께 선언하고, 앱 모듈에도 적용하세요. 플러그인 모듈에는 자동으로 적용합니다. 예제와 CI는 AGP 8.10.1 / Gradle 8.11.1에서 Kotlin 2.1.0 및 2.2.10 조합을 검증합니다. SDK 2.5.0의 `kotlin-stdlib` 의존성은 2.2.10이며, 호스트 컴파일러와 별도로 해석됩니다. stdlib를 2.1.0으로 강제 낮추지 마세요.
 
@@ -84,7 +84,7 @@ Android 앱의 `android/app/build.gradle.kts` 예시:
 
 ```kotlin
 dependencies {
-    implementation(platform("io.github.nasmedia-tech:admixer-bom:2026.11.02"))
+    implementation(platform("io.github.nasmedia-tech:admixer-bom:2026.12.01"))
     implementation("io.github.nasmedia-tech:admixer-admanager") // 선택
     // implementation("io.github.nasmedia-tech:admixer-pangle") // 선택
 }
@@ -103,7 +103,7 @@ Google 광고 ID는 Core의 API 21 호환 `18.0.0`을 사용합니다. 앱의 `m
 
 플러그인과 네이티브 SDK의 R8(코드 축소·난독화) 규칙은 빌드할 때 자동으로 적용됩니다. 선택 네트워크에 별도 규칙이 필요하면 해당 네트워크 가이드를 따르세요.
 
-iOS는 Flutter Swift Package Manager 또는 CocoaPods를 사용할 수 있습니다. 플러그인은 Mediation 2.6.1과 Core 1.5.1을 고정합니다. 선택 네트워크는 Xcode의 Package Dependencies에 [공식 SPM 패키지](https://napmx.github.io/#/ios/native/getting-started)를 추가하거나 `Podfile`에 필요한 Pod만 추가합니다.
+iOS는 Flutter Swift Package Manager 또는 CocoaPods를 사용할 수 있습니다. 플러그인은 SPM에서 Mediation 2.7.0과 Core 1.6.1을 고정합니다. iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공되므로 CocoaPods에서는 마지막 CocoaPods 버전인 Mediation 2.6.1과 그에 맞춘 Core 1.5.1을 고정합니다. 최신 iOS SDK를 쓰려면 SPM을 사용하세요. **CocoaPods 지원은 0.2.0에서 제거할 예정입니다.** CocoaPods로 빌드하는 앱은 그 전에 [공식 iOS 가이드](https://napmx.github.io/#/ios/native/getting-started)의 "SPM으로 전환하기"에 따라 전환해 주세요. 선택 네트워크는 Xcode의 Package Dependencies에 [공식 SPM 패키지](https://napmx.github.io/#/ios/native/getting-started)를 추가하거나 `Podfile`에 필요한 Pod만 추가합니다.
 
 ```ruby
 pod 'AdMixerMediationGAM'      # 선택
