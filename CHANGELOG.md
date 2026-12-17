@@ -1,4 +1,4 @@
-## Unreleased
+## 0.1.12
 
 - Update Android Core to 2.7.0 and the Android adapter examples to BOM
   2026.12.01. Android Core 2.6.0 was never published, so this is the next
