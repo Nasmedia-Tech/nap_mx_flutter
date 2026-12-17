@@ -319,9 +319,9 @@ SPM과 CocoaPods로 같은 네트워크 SDK를 중복 연결하지 마세요.
 
 ### 5.2 CocoaPods를 사용하는 호스트 앱
 
-iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공됩니다. CocoaPods에서는 플러그인이 마지막 CocoaPods 버전인 Mediation 2.6.1과 Core 1.5.1을 고정하므로, 최신 iOS SDK를 쓰려면 5.1의 SPM으로 전환하세요.
+iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공됩니다. CocoaPods에서는 플러그인이 마지막 CocoaPods 버전인 Mediation 2.6.1과 그에 맞춘 Core 1.5.1을 고정하므로, 최신 iOS SDK를 쓰려면 5.1의 SPM으로 전환하세요.
 
-> **CocoaPods 지원은 플러그인 0.2.0에서 제거할 예정입니다.** 그 전에 5.1의 SPM으로 전환하고, `Podfile`에 넣어 둔 nap mx 어댑터 Pod도 같은 네트워크의 SPM 패키지로 바꿔 주세요.
+> **CocoaPods 지원은 플러그인 0.2.0에서 제거할 예정입니다.** 그 전에 5.1의 SPM으로 전환하고, `Podfile`에 넣어 둔 nap mx 어댑터 Pod도 같은 네트워크의 SPM 패키지로 바꿔 주세요. SPM 패키지는 Pod보다 높은 버전을 요구할 수 있습니다(AdFit은 iOS 15, Naver Ad Manager는 NAMSDK 8.20.0 이상). 전환 순서는 [공식 iOS 가이드](https://napmx.github.io/#/ios/native/getting-started)의 "SPM으로 전환하기"를 따르세요.
 
 프로젝트가 CocoaPods 기반이면 사용하는 어댑터만 `Podfile`에 추가합니다.
 
@@ -794,7 +794,7 @@ try {
 | `loadStarted` | 요청 시작 | 로딩 상태 표시 |
 | `loaded` | 표시 가능한 광고 로드 | 전면 광고 Show 버튼 활성화 |
 | `loadFailed` | 로드 실패 | 오류 기록 후 UI 복구 |
-| `shown` | SDK 표시 콜백 수신. iOS 배너·네이티브는 광고 영역이 50% 이상 보일 때 전달되며, 그보다 먼저 네트워크의 노출 콜백이 오면 그 시점에 전달됨(네트워크 콜백은 광고가 숨겨진 상태에서도 올 수 있음). nap mx 인라인 동영상은 실제 재생이 시작될 때 전달됨 | 노출 상태 기록 |
+| `shown` | SDK 표시 콜백 수신. 배너·네이티브는 광고 영역이 50% 이상 보일 때 전달되며, 그보다 먼저 네트워크의 노출 콜백이 오면 그 시점에 전달됨(네트워크 콜백은 광고가 숨겨진 상태에서도 올 수 있음). nap mx 인라인 동영상은 실제 재생이 시작될 때 전달됨 | 노출 상태 기록 |
 | `showFailed` | 표시 실패(인라인 뷰 포함). 전면 광고가 화면에 뜨기 전 실패하면 플러그인이 광고를 바로 해제함 | controller 해제 후 필요할 때 새 요청 |
 | `clicked` | SDK 클릭 콜백 수신 | 클릭 기록 |
 | `completed` | 동영상 완료 콜백 | 보상 지급 근거로 사용하지 않음 |

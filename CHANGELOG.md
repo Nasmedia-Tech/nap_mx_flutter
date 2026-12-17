@@ -3,33 +3,45 @@
 - Update Android Core to 2.7.0 and the Android adapter examples to BOM
   2026.12.01. Android Core 2.6.0 was never published, so this is the next
   version after 2.5.1.
+- Android: **apps that use `admixer-admanager` must update it to 2.2.2 (BOM
+  2026.12.01) together with this plugin.** With 2.2.1 or earlier and Core
+  2.7.0, a Google Ad Manager custom native tap sends two click logs. With
+  2.2.2 it reports one click.
 - Android: a click log is now sent for every click, not only the first click
-  on an ad. Click counts can go up.
+  on an ad. Click counts can go up. A tap on the "more" button of a native
+  video reports `clicked` on every tap, and the button appears only when the
+  ad has a landing page.
 - Android: a banner or native impression is confirmed once, by 50% visibility
   or the ad network's impression signal, whichever comes first. The shown
   event and the next refresh follow that moment. Impression and request counts
-  can go up.
-- Android: while a banner or native ad refreshes, events from the ad still on
-  screen are no longer reported as events of the ad being loaded.
-- Android: a Google Ad Manager custom native tap now reports one click instead
-  of two. To get this fix, update your app's adapters to BOM 2026.12.01
-  (`admixer-admanager` 2.2.2, `admixer-naveradmanager` 2.2.2).
+  can go up. Naver Ad Manager banners use the NAM impression signal from
+  `admixer-naveradmanager` 2.2.2.
+- Android: while a banner, native ad, or inline video refreshes, events from
+  the ad still on screen are no longer reported as events of the ad being
+  loaded.
 - Update iOS Mediation to 2.7.0 and iOS Core to 1.6.1 for Swift Package
   Manager. The iOS SDK is published only through Swift Package Manager from
-  Mediation 2.7.0, so CocoaPods hosts stay on Mediation 2.6.1 and Core 1.5.1,
-  the last CocoaPods versions. Use Swift Package Manager to get the changes
-  below.
+  Mediation 2.7.0, so CocoaPods hosts stay on Mediation 2.6.1, the last
+  CocoaPods version, with Core pinned at 1.5.1. Use Swift Package Manager to
+  get the changes below.
 - Deprecation: CocoaPods support will be removed in 0.2.0. Hosts that build
   with CocoaPods should move to Swift Package Manager
   (`flutter config --enable-swift-package-manager`) and replace the nap mx
-  adapter pods with the matching Swift packages.
+  adapter pods with the matching Swift packages. Follow the "SPM으로 전환하기"
+  steps in the [iOS guide](https://napmx.github.io/#/ios/native/getting-started):
+  the Swift packages can need newer versions than the pods (AdFit needs iOS 15,
+  Naver Ad Manager needs NAMSDK 8.20.0 or later).
 - iOS (SPM): a click log is now sent for every click, not only the first click
   on an ad. Click counts can go up.
 - iOS (SPM): a house interstitial click is no longer reported as a click of
   the network that failed before it.
-- iOS (SPM): calling `load()` while a load is in progress no longer resets
-  that load, and a stopped view no longer requests an ad from a leftover
-  schedule.
+- iOS (SPM): a stopped view no longer requests an ad from a leftover schedule.
+- iOS (SPM), nap mx ads with Core 1.6.1: a web banner tap that navigates is
+  reported as one click and opens outside the app; a tap outside an
+  interstitial web banner is no longer a click; a web banner response without
+  a creative is reported as a load failure; a tap on the "more" button of a
+  native video is reported as a click; a video follows view size changes such
+  as rotation.
 - iOS (SPM): adapter fixes need the matching adapter packages: NAM 1.3.6
   (banner impression by 50% visibility or the SDK signal, interstitial show
   failure reported), Teads 1.1.3 (inline video `shown` at the SDK impression),
